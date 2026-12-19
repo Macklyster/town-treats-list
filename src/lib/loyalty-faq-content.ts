@@ -98,10 +98,10 @@ export const LOYALTY_FAQ_SECTIONS: LoyaltyFaqSection[] = [
       {
         q: "O que é check-in e como funciona?",
         a: [
-          "Check-in é uma forma de ganhar pontos ao chegar fisicamente na loja. Você precisa estar perto do endereço cadastrado e permitir o acesso à sua localização.",
+          "Check-in é uma forma de ganhar pontos ao visitar a loja. Abra a página de fidelidade da loja, toque em “Fazer check-in” e mostre o QR ao lojista: ele confirma a sua visita na hora.",
           "Você pode fazer check-in uma vez por dia em cada loja.",
         ],
-        keywords: ["check-in", "localização", "perto", "visita"],
+        keywords: ["check-in", "qr", "visita", "lojista"],
       },
       {
         q: "Como funciona a indicação de amigos?",

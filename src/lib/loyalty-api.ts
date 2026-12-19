@@ -193,12 +193,12 @@ export const trackLoyaltyAction = (storeId: string, reason: "share", refId?: str
     p_ref_id: refId ?? null,
   });
 
-export const loyaltyCheckin = (storeId: string, lat: number, lng: number) =>
-  rpc<{ ok: boolean; error?: string; points?: number; distance?: number }>("loyalty_checkin", {
-    p_store_id: storeId,
-    p_lat: lat,
-    p_lng: lng,
-  });
+/** Lojista confirma a visita do cliente a partir do QR; o cliente não faz check-in sozinho. */
+export const confirmLoyaltyCheckin = (code: string) =>
+  rpc<{ ok: boolean; error?: string; points?: number; customer?: string; balance?: number }>(
+    "loyalty_confirm_checkin",
+    { p_code: code },
+  );
 
 export const issueLoyaltyQr = () =>
   rpc<{ ok: boolean; code?: string; expires_at?: string; error?: string }>("loyalty_issue_qr");

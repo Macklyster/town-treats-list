@@ -29,20 +29,11 @@ import {
   REASON_LABELS,
   formatCents,
   joinLoyalty,
-  loyaltyCheckin,
   redeemLoyaltyReward,
   type LoyaltyReward,
 } from "@/lib/loyalty-api";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-
-const CHECKIN_ERRORS: Record<string, string> = {
-  too_far: "Você precisa estar na loja para fazer check-in.",
-  already_today: "Você já fez check-in nesta loja hoje.",
-  not_member: "Participe do programa para fazer check-in.",
-  no_location: "Esta loja ainda não cadastrou a localização.",
-  auth_required: "Entre na sua conta para fazer check-in.",
-};
 
 export default function FidelidadeLoja() {
   const { slug } = useParams<{ slug: string }>();
@@ -53,7 +44,6 @@ export default function FidelidadeLoja() {
   const [qrOpen, setQrOpen] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [joining, setJoining] = useState(false);
-  const [checking, setChecking] = useState(false);
 
   useEffect(() => {
     if (!slug) return;
@@ -103,36 +93,8 @@ export default function FidelidadeLoja() {
   };
 
   const handleCheckin = () => {
-    if (!storeId) return;
-    if (!navigator.geolocation) return toast.error("Seu dispositivo não suporta localização.");
-    setChecking(true);
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        try {
-          const res = await loyaltyCheckin(
-            storeId,
-            pos.coords.latitude,
-            pos.coords.longitude,
-          );
-          if (!res.ok) {
-            toast.error(CHECKIN_ERRORS[res.error ?? ""] ?? "Check-in não permitido agora");
-            return;
-          }
-          toast.success(`Check-in confirmado! +${res.points} pontos`);
-          refresh();
-        } catch (e: any) {
-          toast.error(e.message);
-        } finally {
-          setChecking(false);
-        }
-      },
-      () => {
-        setChecking(false);
-        toast.error("Precisamos da sua localização para o check-in.");
-      },
-      { enableHighAccuracy: true, timeout: 10000 },
-    );
-    return undefined;
+    setQrOpen(true);
+    toast.info("Mostre este QR ao lojista para confirmar seu check-in.");
   };
 
   const handleRedeem = async (reward: LoyaltyReward) => {
@@ -293,9 +255,9 @@ export default function FidelidadeLoja() {
                       <Button variant="accent" onClick={() => setQrOpen(true)}>
                         <QrCode className="h-4 w-4" /> Meu QR de compra
                       </Button>
-                      <Button variant="outline" onClick={handleCheckin} disabled={checking}>
+                      <Button variant="outline" onClick={handleCheckin}>
                         <MapPin className="h-4 w-4" />
-                        {checking ? "Verificando…" : "Fazer check-in"}
+                        Fazer check-in
                       </Button>
                     </>
                   )}

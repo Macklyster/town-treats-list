@@ -2639,6 +2639,7 @@ export type Database = {
         Args: { p_city: string; p_limit?: number }
         Returns: Json
       }
+      loyalty_confirm_checkin: { Args: { p_code: string }; Returns: Json }
       loyalty_expire_points: { Args: Record<PropertyKey, never>; Returns: Json }
       loyalty_expiring_soon: {
         Args: { p_days?: number }

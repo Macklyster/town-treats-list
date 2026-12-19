@@ -59,7 +59,7 @@ const RULE_LABELS: { key: keyof LoyaltyRules; label: string; hint?: string }[] =
   { key: "review", label: "Avaliação publicada" },
   { key: "review_photo", label: "Bônus por foto na avaliação" },
   { key: "share", label: "Compartilhar oferta" },
-  { key: "checkin", label: "Check-in na loja (1x/dia)" },
+  { key: "checkin", label: "Check-in confirmado por você (1x/dia)" },
   { key: "coupon", label: "Resgate de cupom" },
   { key: "referral", label: "Indicação de amigo" },
   { key: "purchase_per_real", label: "Pontos por R$ 1 em compras" },
@@ -380,22 +380,6 @@ export function PainelFidelidade({ storeId }: { storeId: string }) {
                   }
                   onBlur={() =>
                     patchProgram({ points_expire_months: program.points_expire_months })
-                  }
-                />
-              </div>
-              <div>
-                <Label>Raio do check-in (metros)</Label>
-                <Input
-                  type="number"
-                  min={50}
-                  max={2000}
-                  step={50}
-                  value={program.checkin_radius_meters}
-                  onChange={(e) =>
-                    setProgram({ ...program, checkin_radius_meters: Number(e.target.value) })
-                  }
-                  onBlur={() =>
-                    patchProgram({ checkin_radius_meters: program.checkin_radius_meters })
                   }
                 />
               </div>

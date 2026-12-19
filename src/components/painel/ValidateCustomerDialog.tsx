@@ -14,6 +14,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   formatCents,
   validateLoyaltyPurchase,
+  confirmLoyaltyCheckin,
   fulfillLoyaltyRedemption,
   type ValidatePurchaseResult,
 } from "@/lib/loyalty-api";
@@ -33,6 +34,7 @@ const ERRORS: Record<string, string> = {
   daily_limit: "Este cliente já atingiu o limite de 5 compras validadas hoje nesta loja.",
   auth_required: "Faça login novamente.",
   not_found: "Nenhum resgate pendente com este código.",
+  already_today: "Este cliente já fez check-in na sua loja hoje.",
 };
 
 /** Tela usada pelo lojista para validar a compra do cliente (QR ou código). */
@@ -120,6 +122,27 @@ export function ValidateCustomerDialog({ open, onOpenChange, onDone }: Props) {
       setResult(res);
       toast.success("Compra validada e pontos creditados");
       onDone?.();
+    } catch (e: any) {
+      toast.error(e.message);
+    } finally {
+      setBusy(false);
+    }
+    return undefined;
+  };
+
+  const handleCheckin = async () => {
+    const c = code.trim();
+    if (!/^[A-Z0-9]{6,8}$/.test(c)) return toast.error("Leia o QR ou digite o código do cliente");
+    setBusy(true);
+    try {
+      const res = await confirmLoyaltyCheckin(c);
+      if (!res.ok) {
+        toast.error(ERRORS[res.error ?? ""] ?? "Não foi possível confirmar o check-in");
+        return;
+      }
+      toast.success(`Check-in de ${res.customer ?? "cliente"} confirmado: +${res.points ?? 0} pontos`);
+      onDone?.();
+      setCode("");
     } catch (e: any) {
       toast.error(e.message);
     } finally {
@@ -241,15 +264,19 @@ export function ValidateCustomerDialog({ open, onOpenChange, onDone }: Props) {
             </div>
             <p className="text-xs text-muted-foreground">
               O código do cliente expira em 60 segundos e só pode ser usado uma vez. Para entregar
-              uma recompensa resgatada, informe o código do resgate e use "Confirmar resgate".
+              uma recompensa resgatada, informe o código do resgate e use "Confirmar resgate". Para
+              registrar só a visita, sem compra, leia o QR e use "Confirmar check-in".
             </p>
           </div>
         )}
 
         {!result && (
-          <DialogFooter className="gap-2">
+          <DialogFooter className="flex-wrap gap-2">
             <Button variant="ghost" onClick={handleFulfill} disabled={busy}>
               Confirmar resgate
+            </Button>
+            <Button variant="outline" onClick={handleCheckin} disabled={busy}>
+              Confirmar check-in
             </Button>
             <Button variant="accent" onClick={handleValidate} disabled={busy}>
               {busy ? "Validando…" : "Creditar pontos"}
