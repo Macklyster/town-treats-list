@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Download, Printer, QrCode } from "lucide-react";
 import { discountPct, formatBRL } from "@/lib/offers-api";
 
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+
 type OfferLike = {
   id: string;
   title: string;
@@ -148,7 +151,7 @@ export function OfferQrDialog({ open, onOpenChange, offer }: Props) {
     if (!node) return;
     const w = window.open("", "_blank", "width=800,height=1100");
     if (!w) return;
-    w.document.write(`<!doctype html><html><head><title>QR ${offer.title}</title>
+    w.document.write(`<!doctype html><html><head><title>QR ${escapeHtml(offer.title)}</title>
       <style>
         @page { size: A6; margin: 8mm; }
         body { margin: 0; font-family: system-ui, sans-serif; }
@@ -166,7 +169,7 @@ export function OfferQrDialog({ open, onOpenChange, offer }: Props) {
       <div class="poster">
         <div class="brand">OfertasFly</div>
         <div class="kicker">OFERTA EXCLUSIVA</div>
-        <div class="title">${offer.title.replace(/</g, "&lt;")}</div>
+        <div class="title">${escapeHtml(offer.title)}</div>
         ${pct > 0 ? `<div class="from">De ${formatBRL(original)}</div>` : ""}
         <div class="price">${formatBRL(promo)}</div>
         ${pct > 0 ? `<div class="pct">-${pct}% OFF</div>` : ""}

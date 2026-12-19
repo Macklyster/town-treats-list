@@ -55,7 +55,7 @@ Deno.serve(async (req) => {
 
     const { data: offer } = await admin
       .from("offers")
-      .select("id,title,description,is_flash,flash_duration_hours,flash_ends_at,store_id")
+      .select("id,title,description,status,is_flash,flash_duration_hours,flash_ends_at,store_id")
       .eq("id", offer_id)
       .maybeSingle();
     if (!offer) return json({ error: "offer not found" }, 404);
@@ -69,6 +69,10 @@ Deno.serve(async (req) => {
 
     const isOwner = store.owner_id === userId;
     if (!isAdmin && !isOwner) return json({ error: "forbidden" }, 403);
+    // Store owners may only notify about offers that already passed moderation.
+    if (!isAdmin && offer.status !== "approved") {
+      return json({ error: "offer not approved" }, 400);
+    }
     if (audience === "broadcast" && !isAdmin) {
       return json({ error: "broadcast requires admin" }, 403);
     }

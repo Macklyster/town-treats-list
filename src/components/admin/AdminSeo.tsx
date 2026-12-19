@@ -63,7 +63,7 @@ export function AdminSeo() {
   };
 
   const reloadRows = async () => {
-    const { data } = await supabase.from("seo_overrides").select("*");
+    const { data } = await supabase.from("seo_overrides").select("id,entity_type,entity_key,city,title,description,keywords,image_url");
     setRows((data ?? []) as Row[]);
   };
   useEffect(() => { void reloadRows(); }, []);

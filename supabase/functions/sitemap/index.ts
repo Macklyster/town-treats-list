@@ -93,10 +93,17 @@ Deno.serve(async (req) => {
     });
 
     // Approved offers (with category + city) -> /oferta/:id and city+category combos
-    const { data: offers } = await supabase
+    const nowIso = new Date().toISOString();
+    const todaySp = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+    const { data: offers, error: offersError } = await supabase
       .from("offers")
       .select("id,category_slug,updated_at,store:stores!inner(city,state,approved)")
-      .eq("status", "approved");
+      .eq("status", "approved")
+      // Same visibility rules as the public offer page: valid and inside its schedule.
+      .or(`valid_until.is.null,valid_until.gte.${todaySp}`)
+      .or(`is_scheduled.eq.false,and(scheduled_start_at.not.is.null,scheduled_start_at.lte."${nowIso}")`)
+      .or(`scheduled_end_at.is.null,scheduled_end_at.gt."${nowIso}"`);
+    if (offersError) throw offersError;
 
     const cityCatSet = new Set<string>();
     (offers ?? []).forEach((o: any) => {
