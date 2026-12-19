@@ -2716,6 +2716,16 @@ export type Database = {
         Returns: undefined
       }
       reserve_auction: { Args: { p_token: string }; Returns: Json }
+      seo_overrides_for: {
+        Args: { p_key: string; p_type: string }
+        Returns: {
+          city: string
+          description: string
+          image_url: string
+          keywords: string[]
+          title: string
+        }[]
+      }
       set_store_trial_override: {
         Args: { p_days: number; p_store_id: string }
         Returns: undefined

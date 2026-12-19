@@ -19,9 +19,8 @@ export const loadSeoOverrides = createServerFn({ method: "GET" })
         return fetch(input, { ...init, headers: h });
       } },
     });
-    const { data: rows, error } = await client.from("seo_overrides")
-      .select("city,title,description,keywords,image_url")
-      .eq("entity_type", data.type).eq("entity_key", data.key);
+    // Narrow lookup: the table itself is readable only by admins.
+    const { data: rows, error } = await client.rpc("seo_overrides_for", { p_type: data.type, p_key: data.key });
     if (error) { console.error("seo overrides", error); return []; }
     return rows ?? [];
   });

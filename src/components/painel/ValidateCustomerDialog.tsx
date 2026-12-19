@@ -29,7 +29,8 @@ const ERRORS: Record<string, string> = {
   invalid_code: "Código inválido ou expirado. Peça um novo QR ao cliente.",
   program_inactive: "Ative o programa de fidelidade antes de validar compras.",
   no_store: "Cadastre sua loja para validar clientes.",
-  invalid_amount: "Informe um valor de compra válido.",
+  invalid_amount: "Informe um valor de compra válido (até R$ 50.000 por validação).",
+  daily_limit: "Este cliente já atingiu o limite de 5 compras validadas hoje nesta loja.",
   auth_required: "Faça login novamente.",
   not_found: "Nenhum resgate pendente com este código.",
 };
