@@ -68,15 +68,15 @@ export function ReviewList({ offerId }: { offerId: string }) {
           const firstName = (r.profile?.full_name ?? "").split(" ")[0] || "Cliente";
           return (
             <li key={r.id} className="flex gap-3">
-              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-sm font-semibold uppercase text-muted-foreground">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-sm font-semibold uppercase text-muted-foreground">
                 {r.profile?.avatar_url ? (
                   <img src={r.profile.avatar_url} alt={firstName} className="h-full w-full object-cover" />
                 ) : (
                   firstName[0]
                 )}
               </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2 text-sm">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 break-words text-sm">
                   <span className="font-medium text-foreground">{firstName}</span>
                   <span className="text-xs text-muted-foreground">
                     {formatDistanceToNow(new Date(r.created_at), { addSuffix: true, locale: ptBR })}
@@ -84,7 +84,7 @@ export function ReviewList({ offerId }: { offerId: string }) {
                 </div>
                 <RatingStars value={r.rating} readOnly size={14} className="mt-1" />
                 {r.comment && (
-                  <p className="mt-2 text-sm text-foreground whitespace-pre-line">{r.comment}</p>
+                  <p className="mt-2 break-words text-sm text-foreground whitespace-pre-line">{r.comment}</p>
                 )}
                 {r.photos.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-2">

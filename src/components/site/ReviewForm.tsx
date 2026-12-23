@@ -153,9 +153,9 @@ export function ReviewForm({ offerId, storeName, onSubmitted, onCancel }: Props)
   };
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div>
-        <p className="mb-2 text-sm font-medium text-foreground">
+        <p className="mb-2 break-words text-sm font-medium text-foreground">
           {storeName ? `Como foi sua experiência na ${storeName}?` : "Como foi sua experiência?"}
         </p>
         <RatingStars value={rating} onChange={setRating} size={32} />
@@ -168,6 +168,7 @@ export function ReviewForm({ offerId, storeName, onSubmitted, onCancel }: Props)
           maxLength={280}
           onChange={(e) => setComment(e.target.value)}
           rows={3}
+          className="max-w-full resize-y"
         />
         <p className="mt-1 text-right text-xs text-muted-foreground">{comment.length}/280</p>
       </div>

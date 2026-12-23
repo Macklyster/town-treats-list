@@ -69,16 +69,16 @@ export function ReviewPromptDialog() {
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && close()}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
+      <DialogContent className="grid-cols-1 w-[calc(100%_-_2rem)] max-w-md max-h-[calc(100dvh_-_2rem)] overflow-y-auto rounded-lg p-4 sm:p-6">
+        <DialogHeader className="min-w-0 pr-6">
           <DialogTitle>Avalie sua experiência</DialogTitle>
         </DialogHeader>
-        <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
+        <div className="flex min-w-0 items-center gap-3 rounded-lg bg-muted/50 p-3">
           {prompt.offer_image && (
             <img
               src={prompt.offer_image}
               alt={prompt.offer_title}
-              className="h-14 w-14 rounded-md object-cover"
+              className="h-14 w-14 shrink-0 rounded-md object-contain"
             />
           )}
           <div className="min-w-0 flex-1">
@@ -91,7 +91,7 @@ export function ReviewPromptDialog() {
           storeName={prompt.store_name}
           onSubmitted={close}
         />
-        <div className="mt-2 flex flex-wrap justify-between gap-2 border-t pt-3 text-xs">
+        <div className="mt-2 flex min-w-0 flex-wrap justify-between gap-2 border-t border-border pt-3 text-xs">
           <Button variant="ghost" size="sm" onClick={() => dismiss(false)}>
             Lembrar depois
           </Button>
