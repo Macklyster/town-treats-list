@@ -15,7 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { formatBRLNumber } from "@/lib/format";
+import { formatBRLNumber, formatDateOnly } from "@/lib/format";
 import { toast } from "sonner";
 import { OfferQrDialog } from "@/components/site/OfferQrDialog";
 import { NewOfferDropdown } from "@/components/site/NewOfferDropdown";
@@ -738,7 +738,7 @@ export default function PainelLojista() {
                           <td className="px-3 py-3">{formatBRLNumber(Number(o.promo_price))}</td>
                           <td className="px-3 py-3">
                             <div className="flex items-center gap-1">
-                              <span>{o.valid_until ?? "—"}</span>
+                              <span>{formatDateOnly(o.valid_until) || "—"}</span>
                               {o.auto_renew && (
                                 <Badge variant="outline" className="text-[10px]" title={`${o.auto_renew_count ?? 0}/6 renovações`}>
                                   🔄 Auto

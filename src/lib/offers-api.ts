@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { formatDateOnly } from "@/lib/format";
 
 export type UIOffer = {
   id: string;
@@ -53,9 +54,7 @@ export const mapRow = (row: any): UIOffer => ({
   promoPrice: Number(row.promo_price) || 0,
   description: row.description ?? "",
   conditions: row.conditions ?? "",
-  validUntil: row.valid_until
-    ? new Date(row.valid_until).toLocaleDateString("pt-BR")
-    : "",
+  validUntil: formatDateOnly(row.valid_until),
   featured: !!row.featured,
   popularity: row.popularity ?? 0,
   createdAt: row.created_at,
